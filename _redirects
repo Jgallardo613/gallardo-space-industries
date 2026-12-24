@@ -1,3 +1,4 @@
 # Old page addresses. 302 (temporary) so a rollback works straight away.
 /innovations       /products  302
 /innovations.html  /products  302
+/stamp.sh  /404.html  404!

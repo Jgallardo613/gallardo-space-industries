@@ -308,7 +308,7 @@ for (const el of document.querySelectorAll('.glass')) {
 }
 
 /* Content glides in as it reaches the screen */
-const glide = new IntersectionObserver(list => { for (const e of list) if (e.isIntersecting) { e.target.classList.add('in'); glide.unobserve(e.target); } }, { rootMargin: '0px 0px -8% 0px' });
+const glide = new IntersectionObserver(list => { for (const e of list) if (e.isIntersecting) { e.target.classList.add('in'); glide.unobserve(e.target); } }, { rootMargin: '0px 0px 90px 0px' });
 document.querySelectorAll('.glide').forEach(el => glide.observe(el));
 
 /* Addresses from the one-page version, such as /#about */
