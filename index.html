@@ -40,115 +40,38 @@
   <canvas class="scene" id="sunrise" aria-hidden="true"></canvas>
   <div class="hero-text">
     <h1>Build defense and space technology that protects warfighters and brings them home.</h1>
-    <p>That is the mission of Gallardo Space Industries.</p>
+    <p>Gallardo Space Industries builds space domain awareness and autonomy software.</p>
+    <div class="actions">
+      <a class="button" href="#products">Products</a>
+      <a class="button ghost" href="#contact">Contact</a>
+    </div>
   </div>
-  <p class="note">Illustration, drawn by your browser</p>
+  <p class="note">Illustration</p>
 </section>
 
-<section class="index" id="products" aria-labelledby="products-title">
-  <div class="wrap">
-    <h2 id="products-title">Four products, from orbit down to the ground</h2>
-    <ul class="list">
-      <li><a href="#sentinel"><b>SENTINEL</b><span>Space domain awareness</span><i class="status live">Live</i></a></li>
-      <li><a href="#spectre"><b>Spectre</b><span>Space suit system</span><i class="status concept">Concept</i></a></li>
-      <li><a href="#gally"><b>GALLY</b><span>AI for drones in air and space</span><i class="status dev">In development</i></a></li>
-      <li><a href="#aether"><b>Aether Apex</b><span>Tactical HUD</span><i class="status dev">In development</i></a></li>
-    </ul>
-    <p class="legend">Live means it is running today. In development means we are building it now. Concept means it is still an idea.</p>
+<section class="products" id="products" aria-labelledby="products-title">
+  <div class="wrap products-head">
+    <h2 id="products-title">Our products</h2>
+    <p>More in development. <a href="#contact">Contact us</a> to learn more.</p>
   </div>
-</section>
-
-<section class="sentinel" id="sentinel" aria-labelledby="sentinel-title">
-  <div class="globe-box">
-    <canvas class="scene" id="globe" role="img" aria-label="Simulation of made-up objects circling a globe"></canvas>
-  </div>
-  <div class="wrap">
-    <div class="copy">
-      <h2 class="name" id="sentinel-title">SENTINEL</h2>
-      <i class="status live">Live</i>
-      <p class="lead">Know what is in orbit, where it is going, and whether it is a threat.</p>
-      <p>SENTINEL is our space domain awareness platform. It is running now and open to authorized operators, who sign in with an ID and access code.</p>
-      <a class="button" href="https://sentinel.gallardospace.dev" target="_blank" rel="noopener">Open SENTINEL<span class="vh"> (opens in a new tab)</span></a>
-    </div>
-    <p class="note">Simulation. These objects are made up and are not SENTINEL data. Drag to turn the globe.</p>
-  </div>
-</section>
-
-<section class="spectre" id="spectre" aria-labelledby="spectre-title">
-  <h2 class="name" id="spectre-title">Spectre</h2>
-  <div class="helmet">
-    <svg viewBox="0 0 800 760" role="img" aria-label="Illustration of a space suit helmet with a sunrise reflected in the visor">
-      <defs>
-        <linearGradient id="shell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7f93d6"/><stop offset=".45" stop-color="#dfe7fb"/><stop offset="1" stop-color="#fff"/></linearGradient>
-        <linearGradient id="suit" x1="0" y1="0" x2="1" y2=".5"><stop offset="0" stop-color="#5268bb"/><stop offset=".6" stop-color="#b6c4ef"/><stop offset="1" stop-color="#eef2fe"/></linearGradient>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03061a"/><stop offset="1" stop-color="#0b1650"/></linearGradient>
-        <radialGradient id="limb" cx=".5" cy=".5" r=".5"><stop offset=".84" stop-color="#0a1238"/><stop offset=".9" stop-color="#2f62e6"/><stop offset=".925" stop-color="#cfe6ff"/><stop offset=".94" stop-color="#4b86f5" stop-opacity=".7"/><stop offset="1" stop-color="#2f62e6" stop-opacity="0"/></radialGradient>
-        <radialGradient id="glow"><stop offset="0" stop-color="#fff"/><stop offset=".12" stop-color="#ffe0b0"/><stop offset=".4" stop-color="#ff9d4d" stop-opacity=".45"/><stop offset="1" stop-color="#ff9d4d" stop-opacity="0"/></radialGradient>
-        <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".78" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
-        <mask id="m"><rect width="800" height="760" fill="url(#fade)"/></mask>
-        <clipPath id="visor"><path d="M400 150c118 0 190 62 190 172 0 128-82 196-190 196s-190-68-190-196c0-110 72-172 190-172Z"/></clipPath>
-      </defs>
-      <g mask="url(#m)">
-        <path d="M40 760c10-112 82-158 190-176h340c108 18 180 64 190 176Z" fill="url(#suit)"/>
-        <path d="M232 584c-14 60-18 112-18 176M568 584c14 60 18 112 18 176" stroke="#3a4da0" stroke-opacity=".45" stroke-width="3" fill="none"/>
-        <path d="M212 566c0-26 84-44 188-44s188 18 188 44v34c0 28-84 48-188 48s-188-20-188-48Z" fill="#33479f"/>
-        <path d="M212 566c0-26 84-44 188-44s188 18 188 44-84 46-188 46-188-20-188-46Z" fill="#c9d5f7"/>
-        <path d="M400 62c164 0 252 104 252 250 0 158-104 268-252 268S148 470 148 312C148 166 236 62 400 62Z" fill="url(#shell)"/>
-        <path d="M400 128c134 0 214 70 214 194 0 144-92 220-214 220s-214-76-214-220c0-124 80-194 214-194Z" fill="#20307e"/>
-        <g clip-path="url(#visor)">
-          <rect x="200" y="140" width="400" height="390" fill="url(#sky)"/>
-          <g id="reflection">
-            <g fill="#fff"><circle cx="262" cy="232" r="1.6"/><circle cx="318" cy="196" r="1.2"/><circle cx="372" cy="246" r="1.5"/><circle cx="446" cy="188" r="1.2"/><circle cx="536" cy="238" r="1.4"/><circle cx="290" cy="296" r="1.1"/><circle cx="420" cy="292" r="1.1"/></g>
-            <circle cx="360" cy="760" r="430" fill="url(#limb)"/>
-            <circle cx="488" cy="378" r="120" fill="url(#glow)"/>
-          </g>
-          <path d="M236 232c30-44 78-64 140-66-70 24-110 62-128 130-14-20-18-42-12-64Z" fill="#fff" opacity=".13"/>
-        </g>
-      </g>
-    </svg>
-  </div>
-  <div class="wrap spectre-copy">
-    <div>
-      <i class="status concept">Concept</i>
-      <p class="lead">A space suit system built around the person inside it.</p>
-    </div>
-    <div>
-      <p>Spectre is our idea for a suit that helps protect the wearer and bring them back. It is at the concept stage, so there is no hardware to show yet.</p>
-      <p class="note">Illustration. This is not a design of the suit.</p>
-    </div>
-  </div>
-</section>
-
-<section class="gally" id="gally" aria-labelledby="gally-title">
-  <canvas class="scene" id="flock" role="img" aria-label="Illustration of nine drones flying in formation"></canvas>
-  <div class="wrap">
-    <div class="copy">
-      <h2 class="name" id="gally-title">GALLY</h2>
-      <i class="status dev">In development</i>
-      <p class="lead">Send the drone first, so a person doesn't have to go.</p>
-      <p>GALLY is AI for autonomous drones, in the air and in space. We are developing it for contested environments, the places where sending someone carries the most risk.</p>
-    </div>
-    <p class="note">Illustration, not GALLY software. <span class="fine">Move your pointer and the drones regroup.</span><span class="coarse">Tap the sky and the drones regroup.</span></p>
-  </div>
-</section>
-
-<section class="aether" id="aether" aria-labelledby="aether-title">
-  <div class="wrap aether-copy">
-    <div>
-      <h2 class="name" id="aether-title">Aether Apex</h2>
-      <i class="status dev">In development</i>
-    </div>
-    <div>
-      <p class="lead">See your team, the threat and the way home without looking down.</p>
-      <p>Aether Apex is a tactical heads-up display. It is a defensive system, meant to put what matters around you directly in view.</p>
-    </div>
-  </div>
-  <div class="ridge">
-    <canvas class="scene" id="hud" role="img" aria-label="Illustration of a heads-up display over a mountain landscape, marking two teammates, one unknown contact and a route home"></canvas>
-    <div class="wrap ridge-ui">
-      <button class="button" id="hud-toggle" type="button">Turn display off</button>
-      <p class="note">Illustration. This is not the Aether Apex interface.</p>
-    </div>
+  <div class="split">
+    <article class="panel" id="sentinel">
+      <canvas class="scene" id="stars" aria-hidden="true"></canvas>
+      <div class="panel-text">
+        <h3><span class="name">Sentinel AI</span> <span class="lead">Space Domain Awareness</span></h3>
+        <p class="state">Patent pending</p>
+        <a class="button" href="https://sentinel.gallardospace.dev" target="_blank" rel="noopener">Open SENTINEL<span class="vh"> (opens in a new tab)</span></a>
+      </div>
+      <p class="note">Illustration</p>
+    </article>
+    <article class="panel" id="gally">
+      <canvas class="scene" id="deck" aria-hidden="true"></canvas>
+      <div class="panel-text">
+        <h3><span class="name">GALLY</span> <span class="lead">Autonomy software</span></h3>
+        <p class="state">In development</p>
+      </div>
+      <p class="note">Illustration</p>
+    </article>
   </div>
 </section>
 
@@ -168,6 +91,7 @@
 </section>
 
 <section class="contact" id="contact" aria-labelledby="contact-title">
+  <canvas class="scene" id="dawn" aria-hidden="true"></canvas>
   <div class="wrap">
     <h2 id="contact-title">Talk to us</h2>
     <p class="lead">Tell us what you are working on or what you need. Your email goes straight to Jeffrey.</p>
@@ -177,7 +101,8 @@
   </div>
   <footer class="wrap">
     <p>© 2026 Gallardo Space Industries LLC</p>
-    <a href="#top">Back to orbit</a>
+    <p>Illustration</p>
+    <a href="#top">Back to top</a>
   </footer>
 </section>
 
