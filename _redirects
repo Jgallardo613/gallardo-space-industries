@@ -1,9 +1,3 @@
 # Old page addresses. 302 (temporary) so a rollback works straight away.
-/innovations       /#products  302
-/innovations.html  /#products  302
-/about             /#about     302
-/about.html        /#about     302
-/contact           /#contact   302
-/contact.html      /#contact   302
-/careers           /#contact   302
-/careers.html      /#contact   302
+/innovations       /products  302
+/innovations.html  /products  302
