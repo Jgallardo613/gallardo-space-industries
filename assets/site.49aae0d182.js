@@ -212,11 +212,17 @@ void main(){
 (() => {
   const cv = $('globe'); if (!cv) return; const c = cv.getContext('2d');
   let W, H, R, cx, cy, yaw = .6, pitch = .42, vel = .2, drag = null, mouse = null, picked = 0, held = false;
+  /* What the globe shows: 0 satellites, 1 debris, 2 space weather. Turns by itself until someone picks. */
+  const topics = [...document.querySelectorAll('[data-show]')], mix = [1, 0, 0]; let show = 0, turn = 0, chosen = false;
+  const pick = i => { show = i; topics.forEach((b, k) => { b.closest('div').classList.toggle('now', k === i); b.setAttribute('aria-pressed', k === i); }); };
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const objs = Array.from({ length: 64 }, (_, i) => {
     const high = i % 5 === 0;
     return { r: high ? 1.5 + rnd() * .3 : 1.12 + rnd() * .24, inc: rnd() * Math.PI, node: rnd() * TAU, ph: rnd() * TAU, w: (high ? .1 : .2) + rnd() * .08, x: 0, y: 0, z: 0 };
   });
+  const bits = Array.from({ length: 260 }, () => ({ r: 1.06 + rnd() * .42, inc: rnd() * Math.PI, node: rnd() * TAU, ph: rnd() * TAU, w: .16 + rnd() * .16, s: .7 + rnd() * 1.3 }));
+  const wind = Array.from({ length: 150 }, () => ({ b: rnd() * 1.7 - .85, ph: rnd(), w: .16 + rnd() * .12 }));
+  const gust = (b, k) => { const x = W * (1.05 - k * 1.1), d = (x - cx) / R, e = clamp((2 - d) / 1.9, 0, 1), push = 1.13 * Math.sqrt(e * (2 - e)); return [x, cy + (b < 0 ? -1 : 1) * Math.hypot(b, push) * R]; };
   const project = (x, y, z) => {
     const a = x * Math.cos(yaw) + z * Math.sin(yaw), b = -x * Math.sin(yaw) + z * Math.cos(yaw);
     return [cx + a * R, cy - (y * Math.cos(pitch) - b * Math.sin(pitch)) * R, y * Math.sin(pitch) + b * Math.cos(pitch)];
@@ -249,6 +255,8 @@ void main(){
     },
     draw(t, dt) {
       c.clearRect(0, 0, W, H);
+      if (!chosen && (turn += dt) > 6) { turn = 0; pick((show + 1) % 3); }
+      for (let i = 0; i < 3; i++) mix[i] += ((i === show) - mix[i]) * (still ? 1 : Math.min(1, dt * 3));
       if (!drag) { yaw += vel * dt; vel += (.2 - vel) * dt * 1.5; }
       const g = c.createRadialGradient(cx + R * .45, cy - R * .5, R * .1, cx, cy, R);
       g.addColorStop(0, '#3f6ff0'); g.addColorStop(.55, '#1c3399'); g.addColorStop(1, '#101a5c');
@@ -256,6 +264,21 @@ void main(){
       c.strokeStyle = 'rgba(190,212,255,.22)'; c.lineWidth = 1;
       for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; line(Array.from({ length: 37 }, (_, k) => { const l = -Math.PI / 2 + Math.PI * k / 36; return project(Math.cos(l) * Math.cos(a), Math.sin(l), Math.cos(l) * Math.sin(a)); })); }
       for (let i = 1; i < 6; i++) { const l = -Math.PI / 2 + Math.PI * i / 6; line(Array.from({ length: 73 }, (_, k) => project(Math.cos(l) * Math.cos(k / 72 * TAU), Math.sin(l), Math.cos(l) * Math.sin(k / 72 * TAU)))); }
+      if (mix[1] > .02) for (const b of bits) {
+        const p = at(b, b.ph + t * b.w); if (hidden(p)) continue;
+        c.fillStyle = `rgba(255,205,160,${mix[1] * (p[2] > 0 ? .95 : .5)})`; c.fillRect(p[0] - b.s, p[1] - b.s, b.s * 2, b.s * 2);
+      }
+      if (mix[2] > .02) {
+        for (const g of wind) {
+          const k = (g.ph + t * g.w) % 1, a = gust(g.b, k), e = gust(g.b, Math.max(0, k - .045));
+          c.strokeStyle = `rgba(255,184,119,${mix[2] * .85 * Math.min(1, k * 6, (1 - k) * 4)})`; c.lineWidth = 1.8;
+          c.beginPath(); c.moveTo(e[0], e[1]); c.lineTo(a[0], a[1]); c.stroke();
+        }
+        for (const s of [1, -1]) for (let i = 0; i < 7; i++) {
+          c.strokeStyle = `rgba(255,${214 - i * 14},${176 + i * 8},${mix[2] * (.8 - i * .11)})`; c.lineWidth = 1.6;
+          line(Array.from({ length: 61 }, (_, k) => { const a = k / 60 * TAU, l = s * (1.13 + Math.sin(a * 5 + t * 1.6) * .05), r = 1 + i * .022; return project(Math.cos(l) * Math.cos(a) * r, Math.sin(l) * r, Math.cos(l) * Math.sin(a) * r); }));
+        }
+      }
       let best = 30, hit = -1;
       objs.forEach((o, i) => {
         o.a = o.ph + t * o.w; const p = o.p = at(o, o.a);
@@ -264,6 +287,7 @@ void main(){
       if (hit >= 0) { picked = hit; held = true; }
       else if (!held && Math.floor(t / 5) !== Math.floor((t - dt) / 5)) picked = (picked + 11) % objs.length;
       if (!mouse) held = false;
+      c.globalAlpha = .22 + .78 * mix[0];
       objs.forEach((o, i) => {
         if (i === picked) return;
         path(o, o.a - .34, o.a, 7, '170,200,255', k => k * .55, 1.4);
@@ -271,14 +295,22 @@ void main(){
       });
       const o = objs[picked];
       path(o, o.a, o.a + TAU, 120, '255,184,119', .75, 1.6);
-      if (!hidden(o.p)) {
+      if (!hidden(o.p) && mix[0] > .5) {
         c.fillStyle = '#ffb877'; c.beginPath(); c.arc(o.p[0], o.p[1], 5, 0, TAU); c.fill();
         c.font = '600 14px Schibsted, sans-serif'; const s = 'Simulated object', tw = c.measureText(s).width;
         const x = o.p[0] + 14 + tw > W - 8 ? o.p[0] - 14 - tw : o.p[0] + 14;
         c.fillStyle = 'rgba(10,16,48,.85)'; c.beginPath(); c.roundRect(x - 8, o.p[1] - 13, tw + 16, 26, 13); c.fill();
         c.fillStyle = '#ffcf9f'; c.textBaseline = 'middle'; c.fillText(s, x, o.p[1] + 1);
       }
+      c.globalAlpha = 1;
     }
+  });
+  pick(0);
+  topics.forEach((b, i) => {
+    const go = () => { chosen = true; pick(i); view.redraw(); }, box = b.closest('div');
+    box.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') go(); });
+    box.addEventListener('click', go); b.addEventListener('focus', go);
+    box.addEventListener('pointerleave', () => { chosen = false; turn = 0; });
   });
   const pos = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
   cv.addEventListener('pointerdown', e => { drag = pos(e); mouse = drag; cv.setPointerCapture(e.pointerId); });

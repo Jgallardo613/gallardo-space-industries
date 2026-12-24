@@ -17,8 +17,8 @@
 <link rel="icon" type="image/svg+xml" href="/assets/star.svg">
 <link rel="preload" href="/assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="/assets/site.1eb9e7556c.css">
-<script src="/assets/site.14089a889a.js" defer></script>
+<link rel="stylesheet" href="/assets/site.b6132f77fb.css">
+<script src="/assets/site.49aae0d182.js" defer></script>
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -45,26 +45,34 @@
   </div>
   <p class="note">Illustration</p>
 </section>
-<section class="orbit" aria-labelledby="stand">
-  <div class="globe-box"><canvas id="globe" role="img" aria-label="Simulation of made-up objects circling a globe"></canvas></div>
+<section class="orbit" aria-labelledby="crowded">
+  <div class="globe-box"><canvas id="globe" role="img" aria-label="Simulation of a globe with made-up satellites, debris and solar particles around it"></canvas></div>
   <div class="wrap">
-    <h2 class="glide" id="stand">What we stand for</h2>
-    <dl class="values">
-      <div class="glide"><dt>Protect people</dt><dd>Everything we build starts with the person in harm's way.</dd></div>
-      <div class="glide"><dt>Honest data</dt><dd>We say what we know, what we don't, and where it came from.</dd></div>
-      <div class="glide"><dt>Humans make the final call</dt><dd>Technology should inform a decision. A person should make it.</dd></div>
+    <h2 class="glide" id="crowded">Space is getting crowded</h2>
+    <dl class="topics">
+      <div class="glide"><dt><button type="button" data-show="0">Satellites</button></dt><dd>GPS, communications and weather forecasts all depend on them.</dd></div>
+      <div class="glide"><dt><button type="button" data-show="1">Debris</button></dt><dd>Even a small fragment can damage a spacecraft at orbital speed.</dd></div>
+      <div class="glide"><dt><button type="button" data-show="2">Space weather</button></dt><dd>Solar storms can disrupt signals and power.</dd></div>
     </dl>
     <p class="note">Simulation. These objects are made up. Drag to turn the globe.</p>
   </div>
 </section>
-<section class="flight">
+<section class="flight" aria-labelledby="stand">
   <canvas class="scene" id="dusk" aria-hidden="true"></canvas>
   <p class="note chip">Illustration</p>
-  <div class="wrap paths">
-    <a class="glass glide" href="/products"><h2>Products</h2><p>See SENTINEL and GALLY, and ask for a demo.</p></a>
-    <a class="glass glide" href="/about"><h2>About</h2><p>Who we are and how GSI started.</p></a>
-    <a class="glass glide" href="/careers"><h2>Careers</h2><p>How we work and the skills we look for.</p></a>
-    <a class="glass glide" href="/contact"><h2>Contact</h2><p>Message the founder or ask about a contract.</p></a>
+  <div class="wrap">
+    <h2 class="glide" id="stand">What we stand for</h2>
+    <div class="trio">
+    <section class="glass glide"><svg class="art" viewBox="0 0 360 150" aria-hidden="true"><path class="l" d="M-10 138Q180 92 370 138"/><path class="o draw" d="M350 12C250 10 140 40 110 118" pathLength="1"/><path class="comet" d="M350 12C250 10 140 40 110 118" pathLength="1" style="animation-delay:0s"/><circle class="pulse" cx="110" cy="118" r="13"/><circle class="dot" cx="110" cy="118" r="5"/></svg><h3>People first</h3><p>Technology should bring people home.</p></section>
+    <section class="glass glide"><svg class="art" viewBox="0 0 360 150" aria-hidden="true"><path class="l draw" d="M0 90C30 90 30 50 60 50S90 110 120 110S150 60 180 60" pathLength="1"/><path class="o dash" d="M180 60C210 60 210 100 240 100S270 40 300 40S330 80 360 80"/><circle class="dot" cx="180" cy="60" r="5"/></svg><h3>Honest data</h3><p>If something is simulated, we say so.</p></section>
+    <section class="glass glide"><svg class="art" viewBox="0 0 360 150" aria-hidden="true"><path class="l" d="M0 20C80 20 90 75 140 75"/><path class="l" d="M0 75H140"/><path class="l" d="M0 130C80 130 90 75 140 75"/><path class="comet" d="M0 20C80 20 90 75 140 75" pathLength="1" style="animation-delay:0.0s"/><path class="comet" d="M0 75H140" pathLength="1" style="animation-delay:0.7s"/><path class="comet" d="M0 130C80 130 90 75 140 75" pathLength="1" style="animation-delay:1.4s"/><circle class="w" cx="180" cy="56" r="15"/><path class="w" d="M150 106C150 78 210 78 210 106"/><path class="o draw" d="M222 75H346" pathLength="1"/><circle class="dot" cx="350" cy="75" r="5"/></svg><h3>Humans decide</h3><p>Software informs, people make the call.</p></section>
+    </div>
+    <nav class="paths" aria-label="More pages">
+      <a class="glass glide" href="/products">Products</a>
+      <a class="glass glide" href="/about">About</a>
+      <a class="glass glide" href="/careers">Careers</a>
+      <a class="glass glide" href="/contact">Contact</a>
+    </nav>
   </div>
 </section>
 </main>
