@@ -64,7 +64,7 @@ h1{font-size:clamp(2rem,4.35vw,4.5rem);max-width:17.5em}
 .products-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px 32px;flex-wrap:wrap;padding-bottom:clamp(28px,4vh,44px)}
 .products-head p{font-size:1.15rem}
 .split{display:grid;grid-template-columns:1.62fr 1fr}
-.panel{position:relative;overflow:hidden;height:clamp(520px,74svh,760px);display:flex;flex-direction:column;justify-content:flex-end;background:var(--orbit);scroll-margin-top:64px}
+.panel{position:relative;overflow:hidden;min-height:clamp(520px,74svh,760px);display:flex;flex-direction:column;justify-content:flex-end;background:var(--orbit);scroll-margin-top:64px}
 .panel-text{position:relative;padding:0 var(--edge) 60px}
 #sentinel .panel-text{padding-left:max(var(--edge),calc(50vw - 720px + var(--edge)))}
 #gally .panel-text{padding-inline:clamp(24px,3.4vw,56px)}
@@ -76,8 +76,14 @@ h1{font-size:clamp(2rem,4.35vw,4.5rem);max-width:17.5em}
 #gally .name{font-size:clamp(2.6rem,5.2vw,5.2rem)}
 .panel .lead{display:block;margin-top:.7rem}
 .state{margin-top:.5rem;font-size:1.0625rem;font-weight:600;color:var(--dawn)}
-.panel .button{margin-top:1.6rem}
 .panel .note{position:absolute;right:16px;top:16px;padding:4px 10px;border-radius:4px;background:rgb(4 7 24/.8)}
+
+.preview{position:relative;margin-bottom:auto}
+.preview .note{margin:0}
+.preview img{border-radius:0;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+.preview+.panel-text{margin-top:clamp(-84px,-5vw,-28px);padding-bottom:44px}
+#sentinel{background:linear-gradient(#03050f,var(--orbit))}
+#sentinel::before{content:none}
 
 /* About */
 .about{background:radial-gradient(46% 50% at 18% 50%,#2a48b4,transparent),linear-gradient(var(--night),var(--orbit) 30%,var(--orbit));padding-block:clamp(72px,11vh,120px)}
@@ -107,13 +113,13 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   .bar nav a{padding:0 11px}
   .hero-text{padding-top:96px}
   .split{grid-template-columns:1fr}
-  .panel{height:500px}
+  .panel{min-height:0}
   #gally{height:420px}
   #gally .panel-text,.panel-text{padding:0 var(--edge) 32px}
   .panel .name,#gally .name{font-size:clamp(2rem,11.6vw,5rem)}
   .email{font-size:clamp(1.3rem,7.6vw,3.6rem)}
 }
-@media (max-width:680px){.about-grid{grid-template-columns:1fr}figure img{aspect-ratio:5/4;object-fit:cover;object-position:50% 30%}}
+@media (max-width:680px){.about-grid{grid-template-columns:1fr}.about figure img{aspect-ratio:5/4;object-fit:cover;object-position:50% 30%}}
 @media (max-width:374px){
   .brand{gap:8px}.bar nav a{padding:0 8px;font-size:.9375rem}
   .hero-text{padding-top:84px}h1{font-size:1.72rem}.hero-text p{margin-top:.9rem}.actions{margin-top:1.3rem}

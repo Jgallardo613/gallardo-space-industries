@@ -133,27 +133,6 @@ void main(){
  gl_FragColor=vec4(film(col),1.);
 }`, { maps: ['land', 'lights', 'clouds'], rise: 4.5 });
 
-/* Sentinel AI: long-exposure stars turning around the pole */
-shader('stars', `void main(){
- vec2 p=(gl_FragCoord.xy-.5*R)/R.y; float asp=R.x/R.y;
- vec2 c=vec2(asp*.17,.16),q=p-c; float r=length(q),an=atan(q.y,q.x);
- vec3 col=mix(vec3(.002,.004,.018),vec3(.006,.016,.07),smoothstep(.9,.0,r));
- float px=1./R.y;
- for(int k=0;k<3;k++){
-  float f=float(k),w=mix(.0052,.0125,f*.5),i=floor(r/w+f*.37),h=h2(vec2(i,f*7.+1.)),g=h2(vec2(i,f*3.+11.));
-  float mid=(i+.5-f*.37)*w+(h-.5)*w*.4;
-  float x=fract(an/6.2831853*(1.+floor(g*3.))+h+T*.0011),len=.18+.5*g;
-  float arc=smoothstep(0.,.10,x)*smoothstep(len+.012,len,x);
-  float wd=px*(.8+.7*g);
-  float ln=smoothstep(wd+px,0.,abs(r-mid));
-  float b=pow(h2(vec2(i,f+23.)),9.)*.95+.012;
-  col+=ln*arc*b*mix(vec3(1.,.62,.34),vec3(.45,.68,1.),smoothstep(.2,.7,h2(vec2(i,f+41.))))*smoothstep(.0,.05,r);
- }
- float y=p.y+.5;
- col+=vec3(.02,.09,.42)*exp(-y*4.2)*.75+vec3(1.,.42,.14)*exp(-y*9.)*.30*smoothstep(1.2,0.,abs(p.x-asp*.28));
- gl_FragColor=vec4(film(col*1.25),1.);
-}`);
-
 /* A cloud deck: marches a height field built from the cloud map. W 0 = blue hour, 1 = sunrise */
 const DECK = `uniform sampler2D clouds; uniform float W,H0;
 float ht(vec2 x){return texture2D(clouds,x*.030,3.).r*.75+texture2D(clouds,x*.085+.37,2.).r*.34+texture2D(clouds,x*.26+.11,1.).r*.13;}
