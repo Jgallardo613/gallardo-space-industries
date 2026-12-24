@@ -75,7 +75,6 @@ h1{font-size:clamp(2rem,4.35vw,4.5rem);max-width:17.5em}
 .panel .name{display:block;font-family:Anybody,system-ui,sans-serif;font-size:clamp(2.6rem,6.3vw,6.4rem);font-stretch:132%}
 #gally .name{font-size:clamp(2.6rem,5.2vw,5.2rem)}
 .panel .lead{display:block;margin-top:.7rem}
-.state{margin-top:.5rem;font-size:1.0625rem;font-weight:600;color:var(--dawn)}
 .panel .note{position:absolute;right:16px;top:16px;padding:4px 10px;border-radius:4px;background:rgb(4 7 24/.8)}
 
 .preview{position:relative;margin-bottom:auto}
